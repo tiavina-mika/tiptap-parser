@@ -51,9 +51,7 @@
     "lint-staged": "lint-staged",
     "preview": "vite preview",
     "type:check": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint:check": "eslint --max-warnings 0 --ext .js,.jsx,.ts,.tsx src",
+    "lint:check": "eslint . --max-warnings 0",
     "lint": "eslint . --fix",
     "md-link:check": "markdown-link-check -v -p README.md -v -p CONTRIBUTING.md -v -p .github/**/*.md -c .markdown-link-check-config.json",
     "spell:check": "cspell \"{README.md,CONTRIBUTING.md,.github/*.md}\"",
@@ -63,7 +61,7 @@
     "copy-files-esm": "copyfiles -u 1 src/*.css dist/esm",
     "clean-cache": "yarn cache clean --all",
     "fixImportExtension": "ts-add-js-extension --dir=dist",
-    "example": "cd example && yarn upgrade && rimraf ./example/node_modules && yarn && yarn dev"
+    "example": "cd example && yarn && yarn upgrade && yarn dev"
   },
   "dependencies": {
     "hast-util-to-html": "^9.0.1",

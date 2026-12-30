@@ -2,6 +2,15 @@
   "ignorePatterns": [
     {
       "pattern": "^https://tiptap.dev/"
+    },
+    {
+      "pattern": "^https://www.npmjs.com/"
+    },
+    {
+      "pattern": "^https://codesandbox.io/"
+    },
+    {
+      "pattern": "^https://stackoverflow.com/"
     }
   ],
   "timeout": "10s",
