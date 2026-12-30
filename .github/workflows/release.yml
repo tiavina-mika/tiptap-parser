@@ -103,8 +103,9 @@ jobs:
           # and therefore the npm package version
           version-file: './package.json'
           create-summary: true
-          # only the new release, not the older ones found in the history
-          release-count: 1
+          # the new release is added above the content of this file.
+          # Without it, the action rewrites the whole file and the older releases are lost
+          input-file: 'CHANGELOG.md'
 
       # if the changelog is skipped, we do not need to create a PR
       # create a PR with the changelog and the new version
