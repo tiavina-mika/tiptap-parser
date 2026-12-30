@@ -14,7 +14,7 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tiptap-parser": "^0.4.0"
+    "tiptap-parser": "^0.5.0"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
