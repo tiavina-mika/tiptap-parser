@@ -11,7 +11,7 @@ export const childrenToString = (children: ReactNode): string => {
   const array = Children.map(children, (child): string => {
     if (!child) return ''; // Return empty string if the child is null or undefined
     // Convert the child to string by checking the type
-    if (isValidElement(child)) {
+    if (isValidElement<{ children?: ReactNode }>(child)) {
       // For React elements, convert them back to their string representation
       return child.props.children ? childrenToString(child.props.children) : '';
     }
