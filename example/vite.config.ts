@@ -1,15 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 // https://vitejs.dev/config/
 export default defineConfig({
   resolve: {
     alias: {
-      "@/": path.resolve(__dirname, "src"),
-      "assets": path.resolve(__dirname, "public")
+      "@/": path.resolve(import.meta.dirname, "src"),
+      "assets": path.resolve(import.meta.dirname, "public")
     },
+    tsconfigPaths: true,
   },
   server: {
     open: true,
@@ -17,6 +17,5 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    tsconfigPaths(),
   ],
 })

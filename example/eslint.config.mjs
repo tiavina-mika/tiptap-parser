@@ -8,7 +8,6 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import preferArrowFunctions from "eslint-plugin-prefer-arrow-functions";
 import eslint from '@eslint/js';
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
-import { fixupPluginRules } from "@eslint/compat";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 
 export default tseslint.config(
@@ -54,15 +53,14 @@ export default tseslint.config(
         ],
         files: ['**/*.ts', '**/*.tsx'],
         plugins: {
-            "react-hooks": fixupPluginRules(reactHooks),
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+            "react-hooks": reactHooks,
             'react-refresh': reactRefresh,
             "prefer-arrow-functions": preferArrowFunctions,
             '@stylistic': stylistic
         },
         rules: {
             ...reactHooks.configs.recommended.rules,
-            ...stylistic.configs["recommended-flat"].rules,
+            ...stylistic.configs.recommended.rules,
             "@typescript-eslint/no-empty-object-type": "off",
             'react-refresh/only-export-components': [
                 'warn',
@@ -295,7 +293,6 @@ export default tseslint.config(
             ],
             // Force new line after opening tag if multiline
             "@stylistic/jsx-first-prop-new-line": [2, "multiline-multiprop"],
-            "@stylistic/jsx-props-no-multi-spaces": "error",
             "@stylistic/jsx-tag-spacing": ["error", {
                 "closingSlash": "never",
                 "beforeSelfClosing": "always",
