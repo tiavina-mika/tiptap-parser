@@ -108,9 +108,12 @@ jobs:
       - name: Create Changelog PR
         if: steps.changelog.outputs.skipped == 'false'
         run: |
-          gh pr create --base main --head ${{ env.PR_BRANCH }} --title 'chore(release): ${{ steps.changelog.outputs.tag }} [skip-ci]' --body '${{ steps.changelog.outputs.clean_changelog }}'
+          gh pr create --base main --head "$PR_BRANCH" --title "chore(release): $TAG [skip-ci]" --body "$CHANGELOG"
+        # the changelog contains commit messages: passed as variables, they are never parsed as shell code
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          TAG: ${{ steps.changelog.outputs.tag }}
+          CHANGELOG: ${{ steps.changelog.outputs.clean_changelog }}
       # the PR is created, we can now merge and close it
       # see: .github/workflows/automerge.yml
 
