@@ -1,8 +1,6 @@
 # tiptap-parser
 
-<p align="left">
- HTML parser for <a href="https://www.npmjs.com/package/mui-tiptap-editor">Tiptap editor</a> build on the of <a href="https://www.npmjs.com/package/html-react-parser">html-react-parser</a> with code syntax highlighting.
-</p>
+Display the HTML saved by a [Tiptap](https://tiptap.dev/) editor in React, with syntax-highlighted code blocks, and without installing Tiptap or MUI.
 
 <!-- [START BADGES] -->
 <!-- Please keep comment here to allow auto update -->
@@ -10,133 +8,120 @@
 [![Language](https://img.shields.io/badge/language-TypeScript-blue.svg?style=flat-square)](https://www.typescriptlang.org)
 <!-- [END BADGES] -->
 
-## Use case
-The Tiptap editor is primarily used as a text editor for blogging, particularly in back-office applications. However, if the goal is simply to display content (for example, on a Next.js website), it may be excessive to install either the <a href="https://tiptap.dev/">Tiptap</a> or <a href="https://www.npmjs.com/package/mui-tiptap-editor">the mui-tiptap-editor</a> along with the entire MUI library.
+![The HTML saved by the editor on the left, and the same article displayed by tiptap-parser on the right](https://raw.githubusercontent.com/tiavina-mika/tiptap-parser/main/screenshots/screenshot.png)
 
-This library is specifically designed to display the contents of the mui-tiptap-editor, which saves HTML as text. If you're using a developer-oriented blogging platform like Medium, this library is ideal for you.
-
-## Demo
-Try it yourself in this **[CodeSandbox live demo](https://codesandbox.io/p/github/tiavina-mika/tiptap-parser-demo)**
-
-<img alt="Screenshot" src="https://github.com/tiavina-mika/tiptap-parser/blob/main/screenshots/screenshot.png" />
+- **Code blocks** with syntax highlighting and a copy button
+- **Same look as in [mui-tiptap-editor](https://www.npmjs.com/package/mui-tiptap-editor)** for tables, task lists, quotes, highlights, Youtube videos and image legends
+- **Customizable** with a class name for each tag, for example with Tailwind CSS
+- **Server components** are supported
 
 ## Installation
 
 ```shell
-
 npm install tiptap-parser
-
-```
-or
-```shell
-
+# or
 yarn add tiptap-parser
 ```
 
+It requires React 16.14 or later, and a bundler that supports CSS imports from `node_modules`, such as Vite or Next.js. The styles are included: there is no CSS file to import.
 
-## Get started
-
-#### Simple usage
+## Usage
 
 ```tsx
-import TiptapParser from "tiptap-parser";
+import TiptapParser from 'tiptap-parser';
 
-const html = `<h1>Hello world</h1>`;
+const html = '<h1>Hello world</h1><pre><code class="language-python">print("Hello")</code></pre>';
 
-function App() {
-  return (
-    <TiptapParser content={html} />
-  );
-}
+const App = () => <TiptapParser content={html} />;
+
+export default App;
 ```
 
-#### Content with code
+> **The HTML is not sanitized.** If you do not trust its source, see [Security](#security).
+
+### Props
+
+| Prop | Type | Description |
+|---|---|---|
+| `content` (required) | `string` | HTML string to display |
+| `classNames` | `ClassNamesProps` | [Class names](#class-names) of the tags |
+| `containerClassName` | `string` | Class name of the container, added to its own `tiptap-parser` class |
+| `language` | `string` | [Language](#code-blocks) of all the code blocks. By default, the one saved in each block, or `javascript` |
+| Other props | `HTMLReactParserOptions` | [Parser options](#parser-options) |
+
+The `TiptapProps`, `ClassNamesProps` and `HTMLReactParserOptions` types are exported.
+
+### Class names
 
 ```tsx
-const html = `<><h1>Hello there</h1><pre><code>console.log("Log something here")</code></pre></>`;
-
-<TiptapParser content={html} language="typescript" />
-```
-
-#### Customization
-
-```tsx
-const html = `<p><h1>Hello there</h1></p>`;
-
 <TiptapParser
+  content={html}
   containerClassName="bg-gray-100"
   classNames={{
-    codeClassName: 'p-6',
     h1ClassName: 'text-xl',
     aClassName: 'underline',
-    pClassName: 'text-gray-400'
+    codeClassName: 'p-6',
   }}
-  content={html}
 />
 ```
 
-#### Content of the mui-tiptap-editor
+| Content | Keys |
+|---|---|
+| Headings | `h1ClassName`, `h2ClassName`, `h3ClassName`, `h4ClassName`, `h5ClassName`, `h6ClassName` |
+| Text | `pClassName`, `aClassName`, `spanClassName`, `strongClassName`, `emClassName`, `uClassName`, `sClassName`, `markClassName` |
+| Blocks | `divClassName`, `blockquoteClassName`, `hrClassName`, `codeClassName` (code blocks only, not the inline code) |
+| Lists | `ulClassName`, `olClassName`, `liClassName` |
+| Tables | `tableClassName`, `trClassName`, `thClassName`, `tdClassName` |
+| Media | `imageClassName`, `iframeClassName` |
 
-- **Code blocks**: each block is highlighted with the language chosen in the editor, unless the `language` prop is set
-- **Images**: the legend (`title` attribute) is displayed below the image, and its alignment is applied
-- **Tables, task lists, quotes, highlights and Youtube videos**: they look the same as in the editor. The styles are limited to the `tiptap-parser` class of the container. Giving a class to a tag with `classNames` replaces its default style
-- **Checkboxes of the task lists**: they are disabled, since their state would not be saved
+The class is added to the one already present on the tag. It also removes the default style of the tables, cells, quotes, highlights and videos, so that yours applies.
 
-#### Security
+### Code blocks
 
-The HTML is displayed as it is, without being sanitized. If it can come from someone you do not trust, sanitize it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify):
+The language comes from the `language-xxx` class that the editor saves on each `<code>`. The `language` prop replaces it for **all** the blocks:
 
 ```tsx
-import DOMPurify from "dompurify";
+<TiptapParser content={html} language="typescript" />
+```
+
+The languages checked in the [lowlight list](https://github.com/wooorm/lowlight#data) are available. With any other one, the code is displayed without colors.
+
+### Images and task lists
+
+- The `title` of an image is displayed below it as a legend, except inside a paragraph or an existing `<figure>`
+- The checkboxes of the task lists are disabled, since their state would not be saved
+
+### Parser options
+
+The other props are the [options of html-react-parser](https://github.com/remarkablemark/html-react-parser#options), for example `trim`.
+
+**Passing `replace` disables the built-in behavior**: syntax highlighting, copy button, `classNames`, image legends, etc.
+
+The `parse` function of `html-react-parser` is also exported, to convert a string without this behavior:
+
+```tsx
+import { parse } from 'tiptap-parser';
+
+const element = parse('<p>Hello</p>');
+```
+
+## Security
+
+Sanitize any HTML that you do not trust before displaying it, for example with [DOMPurify](https://github.com/cure53/DOMPurify):
+
+```tsx
+import DOMPurify from 'dompurify';
 
 <TiptapParser content={DOMPurify.sanitize(html)} />
 ```
 
-Its default options remove the `<iframe>` of the Youtube videos: allow them with `ADD_TAGS: ['iframe']`, after checking where they come from.
-
-## Props
-
-|props |type                          | Default value                         | Description |
-|----------------|-------------------------------|-----------------------------|-----------------------------|
-|content|`string`|empty| html string to be displayed
-|containerClassName|`string`|empty| class name of the container, added to its own `tiptap-parser` class
-|classNames|`ClassNameProps`|empty| class names of each element withing the container, added to the class already present on the element
-|language|`string`|language saved in each code block, or javascript| language of all the code blocks, displayed without colors if unknown. [see the list](https://github.com/wooorm/lowlight?tab=readme-ov-file#data)
-
-## Types
-
-|props |type                          | Default value                         | Description |
-|----------------|-------------------------------|-----------------------------|-----------------------------|
-|codeClassName|`string`|empty| class name of the code blocks (not the inline code)
-|h1ClassName|`string`|empty| class name of h1 element
-|h2ClassName|`string`|empty| class name of h2 element
-|h3ClassName|`string`|empty| class name of h3 element
-|h4ClassName|`string`|empty| class name of h4 element
-|h5ClassName|`string`|empty| class name of h5 element
-|h6ClassName|`string`|empty| class name of h6 element
-|pClassName|`string`|empty| class name of p element
-|ulClassName|`string`|empty| class name of ul element
-|olClassName|`string`|empty| class name of ol element
-|liClassName|`string`|empty| class name of li element
-|spanClassName|`string`|empty| class name of span element
-|divClassName|`string`|empty| class name of div element
-|aClassName|`string`|empty| class name of a element
-|strongClassName|`string`|empty| class name of strong element
-|emClassName|`string`|empty| class name of em element
-|uClassName|`string`|empty| class name of u element
-|sClassName|`string`|empty| class name of s element
-|markClassName|`string`|empty| class name of mark element
-|blockquoteClassName|`string`|empty| class name of blockquote element
-|hrClassName|`string`|empty| class name of hr element
-|tableClassName|`string`|empty| class name of table element
-|trClassName|`string`|empty| class name of tr element
-|thClassName|`string`|empty| class name of th element
-|tdClassName|`string`|empty| class name of td element
-|iframeClassName|`string`|empty| class name of iframe element
-|imageClassName|`string`|empty| class name of image element
-|other props|`HTMLReactParserOptions`|empty| [all html-react-parser props](https://www.npmjs.com/package/html-react-parser)
-
+- On the server, DOMPurify needs [jsdom](https://github.com/jsdom/jsdom)
+- By default, it removes the `<iframe>` of the Youtube videos: allow them with `ADD_TAGS: ['iframe']`, after checking where they come from
 
 ## Contributing
 
-Get started [here](https://github.com/tiavina-mika/tiptap-parser/blob/main/CONTRIBUTING.md).
+See the [contributing guidelines](https://github.com/tiavina-mika/tiptap-parser/blob/main/CONTRIBUTING.md).
+
+## License
+
+MIT

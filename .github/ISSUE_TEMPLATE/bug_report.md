@@ -14,7 +14,7 @@ Before filing a bug, please confirm that you have:
 
 ### To Reproduce
 
-Please include a CodeSandbox demo of the problem if possible. (You can fork [this CodeSandbox](https://codesandbox.io/p/github/tiavina-mika/tiptap-parser-demo).)
+Please include a minimal code example that reproduces the problem, with the HTML passed to `content`.
 
 Steps to reproduce the behavior:
 

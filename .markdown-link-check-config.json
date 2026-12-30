@@ -7,9 +7,6 @@
       "pattern": "^https://www.npmjs.com/"
     },
     {
-      "pattern": "^https://codesandbox.io/"
-    },
-    {
       "pattern": "^https://stackoverflow.com/"
     }
   ],
