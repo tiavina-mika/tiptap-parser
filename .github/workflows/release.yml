@@ -61,6 +61,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # the version and the changelog are computed from all the commits since the previous release
+          fetch-depth: 0
+
+      # the release PR is squash merged, so the tag of the previous release is not in the history of main.
+      # Without this step, the action would start from the old v1.1.0 tag and publish a major version.
+      # The tag is only moved inside this runner, it is not pushed
+      - name: Tag the previous release
+        run: |
+          version=$(node -p "require('./package.json').version")
+          commit=$(git log -1 --format=%H --grep="^chore(release): v$version ")
+          if [ -z "$commit" ]; then
+            echo "::error::No release commit found for v$version"
+            exit 1
+          fi
+          git tag -f "v$version" "$commit"
 
       - name: Create Branch
         run: |
@@ -83,6 +99,8 @@ jobs:
           # and therefore the npm package version
           version-file: './package.json'
           create-summary: true
+          # only the new release, not the older ones found in the history
+          release-count: 1
 
       # if the changelog is skipped, we do not need to create a PR
       # create a PR with the changelog and the new version
