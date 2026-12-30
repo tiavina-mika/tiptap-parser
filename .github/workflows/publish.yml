@@ -21,18 +21,15 @@ on:
   #   release:
     #     types: [created]
 
-# id-token lets npm check that the package comes from this workflow (trusted publishing), so no npm token is needed.
-# npm knows this workflow by its file name: if publish.yml is renamed, update the trusted publisher on npmjs.com
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  publish:
+  # the dependencies only run in this job, which is not allowed to publish
+  build:
     # Add Badges is skipped when the release PR was not merged. If it only fails, we still publish
     if: github.ref == 'refs/heads/main' && github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
-    # if: github.actor == 'dependabot[bot]'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,9 +50,45 @@ jobs:
       - name: Build
         run: yarn build
 
+      - name: Save the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # id-token lets npm check that the package comes from this workflow (trusted publishing), so no npm token is needed.
+    # npm knows this workflow by its file name: if publish.yml is renamed, update the trusted publisher on npmjs.com
+    permissions:
+      contents: read
+      id-token: write
+    # do not install the dependencies or run the build here: they could use the id-token to publish
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # need this for using yarn v4
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+
+      - name: Get the build
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
       # npm publish
       - name: Publish package on NPM 📦
         # if using yarn v4
         run: yarn npm publish
-          
+
       - run: echo "Published to NPM 🚀- https://www.npmjs.com/package/${{ github.event.repository.name }}"
