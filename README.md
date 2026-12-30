@@ -82,13 +82,13 @@ const html = `<p><h1>Hello there</h1></p>`;
 |content|`string`|empty| html string to be displayed
 |containerClassName|`string`|empty| styles of the container
 |classNames|`ClassNameProps`|empty| class names of each element withing the container
-|language|`string`|javascript| language of the code. [see the list](https://github.com/wooorm/lowlight?tab=readme-ov-file#data)
+|language|`string`|javascript| language of the code, displayed without colors if unknown. [see the list](https://github.com/wooorm/lowlight?tab=readme-ov-file#data)
 
 ## Types
 
 |props |type                          | Default value                         | Description |
 |----------------|-------------------------------|-----------------------------|-----------------------------|
-|codeClassName|`string`|empty| class name of code element
+|codeClassName|`string`|empty| class name of the code blocks (not the inline code)
 |h1ClassName|`string`|empty| class name of h1 element
 |h2ClassName|`string`|empty| class name of h2 element
 |h3ClassName|`string`|empty| class name of h3 element
@@ -97,6 +97,7 @@ const html = `<p><h1>Hello there</h1></p>`;
 |h6ClassName|`string`|empty| class name of h6 element
 |pClassName|`string`|empty| class name of p element
 |ulClassName|`string`|empty| class name of ul element
+|liClassName|`string`|empty| class name of li element
 |spanClassName|`string`|empty| class name of span element
 |divClassName|`string`|empty| class name of div element
 |aClassName|`string`|empty| class name of a element
