@@ -75,14 +75,19 @@ const html = `<p><h1>Hello there</h1></p>`;
 />
 ```
 
+#### Content of the mui-tiptap-editor
+
+- **Code blocks**: each block is highlighted with the language chosen in the editor, unless the `language` prop is set
+- **Images**: the legend (`title` attribute) is displayed below the image, and its alignment is applied
+
 ## Props
 
 |props |type                          | Default value                         | Description |
 |----------------|-------------------------------|-----------------------------|-----------------------------|
 |content|`string`|empty| html string to be displayed
 |containerClassName|`string`|empty| styles of the container
-|classNames|`ClassNameProps`|empty| class names of each element withing the container
-|language|`string`|javascript| language of the code, displayed without colors if unknown. [see the list](https://github.com/wooorm/lowlight?tab=readme-ov-file#data)
+|classNames|`ClassNameProps`|empty| class names of each element withing the container, added to the class already present on the element
+|language|`string`|language saved in each code block, or javascript| language of all the code blocks, displayed without colors if unknown. [see the list](https://github.com/wooorm/lowlight?tab=readme-ov-file#data)
 
 ## Types
 
@@ -97,11 +102,23 @@ const html = `<p><h1>Hello there</h1></p>`;
 |h6ClassName|`string`|empty| class name of h6 element
 |pClassName|`string`|empty| class name of p element
 |ulClassName|`string`|empty| class name of ul element
+|olClassName|`string`|empty| class name of ol element
 |liClassName|`string`|empty| class name of li element
 |spanClassName|`string`|empty| class name of span element
 |divClassName|`string`|empty| class name of div element
 |aClassName|`string`|empty| class name of a element
+|strongClassName|`string`|empty| class name of strong element
+|emClassName|`string`|empty| class name of em element
+|uClassName|`string`|empty| class name of u element
+|sClassName|`string`|empty| class name of s element
+|markClassName|`string`|empty| class name of mark element
+|blockquoteClassName|`string`|empty| class name of blockquote element
+|hrClassName|`string`|empty| class name of hr element
 |tableClassName|`string`|empty| class name of table element
+|trClassName|`string`|empty| class name of tr element
+|thClassName|`string`|empty| class name of th element
+|tdClassName|`string`|empty| class name of td element
+|iframeClassName|`string`|empty| class name of iframe element
 |imageClassName|`string`|empty| class name of image element
 |other props|`HTMLReactParserOptions`|empty| [all html-react-parser props](https://www.npmjs.com/package/html-react-parser)
 

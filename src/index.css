@@ -33,3 +33,14 @@
 .pre-container button svg {
   width: 1rem;
  }
+
+.image-legend-container {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.image-legend-container figcaption {
+  text-align: center;
+}

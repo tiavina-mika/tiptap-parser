@@ -15,9 +15,13 @@ import { common, createLowlight } from 'lowlight';
 import { toHtml } from 'hast-util-to-html';
 import './index.css';
 import CodeBlockWithCopy from './components/CodeBlockWithCopy';
+import { getCodeLanguage } from './utils/code.utils';
+import { canHaveFigure, getImageAlignStyle } from './utils/image.utils';
 import { getTextContent } from './utils/utils';
 
 const lowlight = createLowlight(common);
+
+const DEFAULT_LANGUAGE = 'javascript';
 
 export type ClassNamesProps = {
   codeClassName?: string;
@@ -29,11 +33,23 @@ export type ClassNamesProps = {
   h6ClassName?: string;
   pClassName?: string;
   ulClassName?: string;
+  olClassName?: string;
   liClassName?: string;
   spanClassName?: string;
   divClassName?: string;
   aClassName?: string;
+  strongClassName?: string;
+  emClassName?: string;
+  uClassName?: string;
+  sClassName?: string;
+  markClassName?: string;
+  blockquoteClassName?: string;
+  hrClassName?: string;
   tableClassName?: string;
+  trClassName?: string;
+  thClassName?: string;
+  tdClassName?: string;
+  iframeClassName?: string;
   imageClassName?: string;
 };
 
@@ -44,7 +60,7 @@ const parseHtml = (
    */
   text: string,
   classNames?: ClassNamesProps,
-  language = 'javascript',
+  language?: string,
   options?: HTMLReactParserOptions
 ) => {
   const { codeClassName } = classNames || {};
@@ -84,12 +100,15 @@ const parseHtml = (
                  */
                 if ((codeNode as Element).name === 'code') {
                   const codeStr = getTextContent((codeNode as Element).children);
+                  const codeLanguage = language ??
+                    getCodeLanguage((codeNode as Element).attribs.class) ??
+                    DEFAULT_LANGUAGE;
 
                   return (
                     <code className={`hljs code-container ${codeClassName || ''}`} {...props}>
                       {/* lowlight throws on unknown languages, so show the code without colors instead */}
-                      {lowlight.registered(language)
-                        ? parse(toHtml(lowlight.highlight(language, codeStr)))
+                      {lowlight.registered(codeLanguage)
+                        ? parse(toHtml(lowlight.highlight(codeLanguage, codeStr)))
                         : codeStr}
                     </code>
                   );
@@ -108,10 +127,29 @@ const parseHtml = (
 
       /*
        * Only set the class and return nothing: html-react-parser then renders the tag itself
-       * and calls this function for its children, so the nested tags are handled too
+       * and calls this function for its children, so the nested tags are handled too.
+       * The editor already sets a class on some tags (e.g. the headings), so the class is added to it
        */
-      if (className && !attribs.class) {
-        attribs.class = className;
+      if (className) {
+        attribs.class = attribs.class ? `${attribs.class} ${className}` : className;
+      }
+
+      if (name === 'img') {
+        const alignStyle = getImageAlignStyle(attribs);
+
+        // the editor saves the legend of the image in its title
+        if (attribs.title && canHaveFigure(domProps as Element)) {
+          return (
+            <figure {...attributesToProps({ class: 'image-legend-container', style: alignStyle })}>
+              {domToReact([domProps])}
+              <figcaption>{attribs.title}</figcaption>
+            </figure>
+          );
+        }
+
+        if (alignStyle) {
+          attribs.style = `${alignStyle}${attribs.style}`;
+        }
       }
     },
   };
@@ -135,11 +173,12 @@ export type TiptapProps = {
   content: string;
   /**
    * object that contains the class names for the html tags
+   * they are added to the class already present on the tag
    */
   classNames?: ClassNamesProps;
   /**
-   * the programming language of the code snippets to be highlighted
-   * default: `javascript`
+   * the programming language of all the code snippets to be highlighted
+   * default: the language saved by the editor in each code block (`language-xxx` class), or `javascript`
    * the code is displayed without colors if the language is unknown
    * see all available languages here: https://highlightjs.org/examples
    */
