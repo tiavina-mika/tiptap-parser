@@ -1,4 +1,4 @@
-@import 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css';
+@import './github-dark.css';
 
 .code-container {
   font-size: 1rem/* 12px */;
