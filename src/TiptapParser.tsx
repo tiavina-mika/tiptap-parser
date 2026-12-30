@@ -13,9 +13,9 @@ import parse, {
 } from 'html-react-parser';
 import { common, createLowlight } from 'lowlight';
 import { toHtml } from 'hast-util-to-html';
-import { ElementType } from 'react';
 import './index.css';
 import CodeBlockWithCopy from './components/CodeBlockWithCopy';
+import { getTextContent } from './utils/utils';
 
 const lowlight = createLowlight(common);
 
@@ -64,55 +64,54 @@ const parseHtml = (
      * @returns
      */
     replace: (domProps: DOMNode) => {
-      const { name, children, attribs } = domProps as Element;
-      const Component = name as ElementType;
+      const {
+        name, children, attribs, parent,
+      } = domProps as Element;
 
-      if (name) {
+      if (!name) return;
+
+      if (name === 'pre') {
         const props = attributesToProps(attribs);
 
-        /*
-         * do not replace the `<pre>` tag
-         * if (name === 'pre') return
-         */
-        if (name === 'pre') {
-          return (
-            // pre with the copy button
-            <CodeBlockWithCopy>
-              {domToReact(children as DOMNode[], {
-                replace: (codeNode: any) => {
-                  /**
-                   * Replace the `<code>` tag with the highlighted code snippet
-                   * with the `hljs` class name to apply the highlight theme (see: https://highlightjs.org/examples/)
-                   */
-                  if (codeNode.name === 'code') {
-                    const codeStr = domToReact(codeNode.children as DOMNode[]) as string;
-                    const tree = lowlight.highlight(language, codeStr);
-
-                    return (
-                      <code className={`hljs code-container ${codeClassName || ''}`} {...props}>
-                        {parse(toHtml(tree))}
-                      </code>
-                    );
-                  }
-                },
-              })}
-            </CodeBlockWithCopy>
-          );
-        }
-
-        if (name === 'image') {
-          return <Component {...props} className={classNames?.imageClassName || ''} />;
-        }
-
-        if (['br', 'hr', 'img'].find((currentName: string) => currentName === name)) {
-          return <Component {...props} />;
-        }
-
         return (
-          <Component className={(classNames as any)?.[`${name}ClassName`] || ''} {...props}>
-            {domToReact(children as DOMNode[])}
-          </Component>
+          // pre with the copy button
+          <CodeBlockWithCopy>
+            {domToReact(children as DOMNode[], {
+              replace: (codeNode: DOMNode) => {
+                /**
+                 * Replace the `<code>` tag with the highlighted code snippet
+                 * with the `hljs` class name to apply the highlight theme (see: https://highlightjs.org/examples/)
+                 */
+                if ((codeNode as Element).name === 'code') {
+                  const codeStr = getTextContent((codeNode as Element).children);
+
+                  return (
+                    <code className={`hljs code-container ${codeClassName || ''}`} {...props}>
+                      {/* lowlight throws on unknown languages, so show the code without colors instead */}
+                      {lowlight.registered(language)
+                        ? parse(toHtml(lowlight.highlight(language, codeStr)))
+                        : codeStr}
+                    </code>
+                  );
+                }
+              },
+            })}
+          </CodeBlockWithCopy>
         );
+      }
+
+      // codeClassName is made for code blocks (padding, etc.), so it must not change the inline code of a text
+      if (name === 'code' && parent) return;
+
+      const classNameKey = name === 'img' ? 'imageClassName' : `${name}ClassName`;
+      const className = classNames?.[classNameKey as keyof ClassNamesProps];
+
+      /*
+       * Only set the class and return nothing: html-react-parser then renders the tag itself
+       * and calls this function for its children, so the nested tags are handled too
+       */
+      if (className && !attribs.class) {
+        attribs.class = className;
       }
     },
   };
@@ -141,6 +140,7 @@ export type TiptapProps = {
   /**
    * the programming language of the code snippets to be highlighted
    * default: `javascript`
+   * the code is displayed without colors if the language is unknown
    * see all available languages here: https://highlightjs.org/examples
    */
   language?: string;

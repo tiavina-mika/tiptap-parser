@@ -1,3 +1,4 @@
+import { type Element } from 'html-react-parser';
 import { Children, isValidElement, ReactNode } from 'react';
 
 /**
@@ -20,4 +21,17 @@ export const childrenToString = (children: ReactNode): string => {
   }) || [];
 
   return array.join(''); // Join all parts into a single string
+};
+
+/**
+ * get the text of the parsed html nodes, without the tags
+ * @param nodes
+ * @returns
+ */
+export const getTextContent = (nodes: Element['children']): string => {
+  return nodes.map((node) => {
+    if ('children' in node) return getTextContent(node.children);
+
+    return node.type === 'text' ? node.data : '';
+  }).join('');
 };
