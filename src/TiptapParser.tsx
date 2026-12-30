@@ -68,7 +68,7 @@ const parseHtml = (
    * Parse the html string content and highlight the code snippets
    */
 
-  const defaultOptions = {
+  const parserOptions: HTMLReactParserOptions = {
     /**
      * Replace the `<code>` with the highlighted code snippet
      * the string content of the `<code>` tag is transformed to stringified html using the lowlight library
@@ -151,14 +151,26 @@ const parseHtml = (
           attribs.style = `${alignStyle}${attribs.style}`;
         }
       }
+
+      if (name === 'table') {
+        return (
+          // lets a table wider than the page scroll on its own
+          <div className="table-container">
+            <table {...attributesToProps(attribs)}>
+              {domToReact(children as DOMNode[], parserOptions)}
+            </table>
+          </div>
+        );
+      }
     },
+    ...options,
   };
 
   /*
    * If the `<code>` tag is not found in the html string content
    * it means that there are no code snippets to be highlighted.
    */
-  return parse(text, { ...defaultOptions, ...options });
+  return parse(text, parserOptions);
 };
 
 /*
@@ -184,7 +196,7 @@ export type TiptapProps = {
    */
   language?: string;
   /**
-   * the class name of the container div
+   * the class name of the container div, added to its own `tiptap-parser` class
    */
   containerClassName?: string;
   /**
@@ -195,7 +207,7 @@ const TiptapParser = ({
   classNames, containerClassName, language, content, ...rest
 }: TiptapProps) => {
   return (
-    <div className={containerClassName}>
+    <div className={containerClassName ? `tiptap-parser ${containerClassName}` : 'tiptap-parser'}>
       {parseHtml(content, classNames, language, rest)}
     </div>
   );
