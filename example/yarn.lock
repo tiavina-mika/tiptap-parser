@@ -1078,7 +1078,7 @@ __metadata:
     prettier: "npm:^3.10.3"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    tiptap-parser: "npm:^0.4.0"
+    tiptap-parser: "npm:^0.5.0"
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.79.0"
     vite: "npm:^8.4.6"
@@ -4102,9 +4102,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tiptap-parser@npm:^0.4.0":
-  version: 0.4.0
-  resolution: "tiptap-parser@npm:0.4.0"
+"tiptap-parser@npm:^0.5.0":
+  version: 0.5.0
+  resolution: "tiptap-parser@npm:0.5.0"
   dependencies:
     hast-util-to-html: "npm:^9.0.7"
     html-react-parser: "npm:^6.1.15"
@@ -4112,7 +4112,7 @@ __metadata:
   peerDependencies:
     react: ^16.8.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
     react-dom: ^16.8.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
-  checksum: 10c0/4fa41f6625655563e5006417842b37851600815fb63db12919cecaf37e76a4a1b6696e57e991011969d1da7ac50066f98c85b1757f0ee8f00dd6678d03f978a0
+  checksum: 10c0/20d4b96c7355aa7be0b6ee7b146c7afcfa425a085c3a1bfa03dd1e57d3c93f638e94b078b5fa09d8dc3c1c37af1484a44b236a8724f304600e368a86d68817f6
   languageName: node
   linkType: hard
 
