@@ -2,37 +2,31 @@
 # ------------------------ 2 ------------------------ #
 # --------------------------------------------------- #
 
-name: Approve PR and delete branch
-on: pull_request_target
+name: Merge release PR
 
-env:
-  PR_BRANCH: release-ci-${{ github.sha }}
+on:
+  # The release PR can not trigger this workflow itself:
+  # - GitHub blocks pull_request_target by default on public repositories
+  # - pull_request is ignored because the release commit contains [skip ci]
+  # so we wait for the workflow that creates the PR (see .github/workflows/release.yml)
+  workflow_run:
+    workflows: [Releases]
+    types: [completed]
+    branches: [main]
+
+# only the GH_TOKEN secret is used
+permissions: {}
 
 jobs:
-  approve_pr_branch:
-    name: Approve PR branch
+  merge_release_pr:
+    name: Merge release PR
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-    steps:
-      # Automatically approve GitHub pull requests.
-      # see: https://github.com/hmarr/auto-approve-action
-      - uses: hmarr/auto-approve-action@v4
-
-  merge_pr_branch:
-    name: Merge PR branch
-    # we need to run this job after the approve_pr_branch job
-    needs: approve_pr_branch
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Merge and delete Changelog PR
-        run: |
-          gh pr merge --squash --auto --delete-branch ${{ env.PR_BRANCH }}
+        run: gh pr merge "$PR_BRANCH" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          # same name as in release.yml: the sha is the commit that started the release
+          PR_BRANCH: release-ci-${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}

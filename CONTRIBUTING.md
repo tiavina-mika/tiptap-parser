@@ -12,7 +12,7 @@ If you encounter a problem with this library or if you have a new feature you'd 
 
 Please leverage the repository's own tools to make sure the code is aligned with our standards. If you're using VSCode, it's easiest to use the recommended extensions (`.vscode/extensions.json`) to get integrated linting and autoformatting.
 
-It's recommended to run all check commands before submitting the PR (`type:check`, `format:check`, `lint:check`, `spell:check`, `yarn lint`).
+It's recommended to run all check commands before submitting the PR (`yarn type:check`, `yarn lint:check`, `yarn spell:check`, `yarn md-link:check`).
 
 ## Development setup
 
@@ -29,7 +29,7 @@ To instead test a "built" version of this package which is installed into an "ex
 When a new version should be cut since some new changes have landed on the `main` branch, do the following to publish it:
 
 1. Go to the `main` branch and pull in the latest changes.
-2. Commit change using (commit convention)[https://www.conventionalcommits.org]
+2. Commit change using [commit convention](https://www.conventionalcommits.org)
 3. Push the commit (ex: `git push origin main`)
 4. The `release.yml` GitHub Actions workflow will auto-generate a tag, change log, release note and a PR branch
 5. The `automerge.yml` GitHub Actions workflow will merge and delete the PR branch

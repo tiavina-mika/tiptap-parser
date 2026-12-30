@@ -3,18 +3,20 @@ name: Add Badges
 
 on:
   # we are using workflow_run to trigger the workflow
-  # because we want to run this workflow only when the Approve PR and delete branch workflow is completed
+  # because we want to run this workflow only when the Merge release PR workflow is completed
   # GitHub prevents workflows from running on events that were caused by other workflows to prevent unlimited recursion
   # so we do not use the release event
   # issue: https://github.com/orgs/community/discussions/25281
   # see: https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run
   workflow_run:
     # the workflow we want to trigger this workflow (see .github/workflows/automerge.yml)
-    workflows: [Approve PR and delete branch]
+    workflows: [Merge release PR]
     types: [completed]
 
 jobs:
   run:
+    # do not continue to the npm publish if the release PR was not merged
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: wow-actions/add-badges@v1
