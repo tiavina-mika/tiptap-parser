@@ -6,7 +6,7 @@ run-name: ${{ github.actor }} publish to npm 🚀
 
 on:
   # we are using workflow_run to trigger the workflow
-  # because we want to run this workflow only when the Approve PR and delete branch workflow is completed
+  # because we want to run this workflow only when the Add Badges workflow is completed
   # GitHub prevents workflows from running on events that were caused by other workflows to prevent unlimited recursion
   # so we do not use the release event
   # issue: https://github.com/orgs/community/discussions/25281
@@ -21,6 +21,8 @@ on:
 
 jobs:
   publish:
+    # Add Badges is skipped when the release PR was not merged. If it only fails, we still publish
+    if: github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     # if: github.actor == 'dependabot[bot]'
     steps:
