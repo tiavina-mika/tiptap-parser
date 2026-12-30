@@ -5869,8 +5869,8 @@ __metadata:
     vite: "npm:^8.4.6"
     vitest: "npm:^5.1.2"
   peerDependencies:
-    react: ^16.8.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
-    react-dom: ^16.8.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
+    react: ^16.14.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
+    react-dom: ^16.14.0 || ^17.0.2 || ^18.2.0 || ^19.0.0
   languageName: unknown
   linkType: soft
 
