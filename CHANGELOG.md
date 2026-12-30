@@ -1,3 +1,10 @@
+## [0.6.2](https://github.com/tiavina-mika/tiptap-parser/compare/v0.6.1...v0.6.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* require React 16.14 or later ([3c9c3c6](https://github.com/tiavina-mika/tiptap-parser/commit/3c9c3c60efa3a7632219f673de1bf53bada147cc))
+
 ## [0.6.1](https://github.com/tiavina-mika/tiptap-parser/compare/v0.6.0...v0.6.1) (2026-12-30)
 
 ## [0.6.0](https://github.com/tiavina-mika/tiptap-parser/compare/v0.5.0...v0.6.0) (2026-12-30)
