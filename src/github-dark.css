@@ -1,0 +1,144 @@
+/*
+ * "GitHub Dark" theme of highlight.js 11, limited to the content of this library.
+ * It is included here so that the page does not have to load it from another server.
+ *
+ * BSD 3-Clause License
+ *
+ * Copyright (c) 2006, Ivan Sagalaev.
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * * Redistributions of source code must retain the above copyright notice, this
+ *   list of conditions and the following disclaimer.
+ *
+ * * Redistributions in binary form must reproduce the above copyright notice,
+ *   this list of conditions and the following disclaimer in the documentation
+ *   and/or other materials provided with the distribution.
+ *
+ * * Neither the name of the copyright holder nor the names of its
+ *   contributors may be used to endorse or promote products derived from
+ *   this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+:where(.tiptap-parser) pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+:where(.tiptap-parser) code.hljs {
+  padding: 3px 5px;
+}
+
+:where(.tiptap-parser) .hljs {
+  color: #c9d1d9;
+  background: #0d1117;
+}
+
+:where(.tiptap-parser) .hljs-doctag,
+:where(.tiptap-parser) .hljs-keyword,
+:where(.tiptap-parser) .hljs-meta .hljs-keyword,
+:where(.tiptap-parser) .hljs-template-tag,
+:where(.tiptap-parser) .hljs-template-variable,
+:where(.tiptap-parser) .hljs-type,
+:where(.tiptap-parser) .hljs-variable.language_ {
+  color: #ff7b72;
+}
+
+:where(.tiptap-parser) .hljs-title,
+:where(.tiptap-parser) .hljs-title.class_,
+:where(.tiptap-parser) .hljs-title.class_.inherited__,
+:where(.tiptap-parser) .hljs-title.function_ {
+  color: #d2a8ff;
+}
+
+:where(.tiptap-parser) .hljs-attr,
+:where(.tiptap-parser) .hljs-attribute,
+:where(.tiptap-parser) .hljs-literal,
+:where(.tiptap-parser) .hljs-meta,
+:where(.tiptap-parser) .hljs-number,
+:where(.tiptap-parser) .hljs-operator,
+:where(.tiptap-parser) .hljs-variable,
+:where(.tiptap-parser) .hljs-selector-attr,
+:where(.tiptap-parser) .hljs-selector-class,
+:where(.tiptap-parser) .hljs-selector-id {
+  color: #79c0ff;
+}
+
+:where(.tiptap-parser) .hljs-regexp,
+:where(.tiptap-parser) .hljs-string,
+:where(.tiptap-parser) .hljs-meta .hljs-string {
+  color: #a5d6ff;
+}
+
+:where(.tiptap-parser) .hljs-built_in,
+:where(.tiptap-parser) .hljs-symbol {
+  color: #ffa657;
+}
+
+:where(.tiptap-parser) .hljs-comment,
+:where(.tiptap-parser) .hljs-code,
+:where(.tiptap-parser) .hljs-formula {
+  color: #8b949e;
+}
+
+:where(.tiptap-parser) .hljs-name,
+:where(.tiptap-parser) .hljs-quote,
+:where(.tiptap-parser) .hljs-selector-tag,
+:where(.tiptap-parser) .hljs-selector-pseudo {
+  color: #7ee787;
+}
+
+:where(.tiptap-parser) .hljs-subst {
+  color: #c9d1d9;
+}
+
+:where(.tiptap-parser) .hljs-section {
+  color: #1f6feb;
+  font-weight: bold;
+}
+
+:where(.tiptap-parser) .hljs-bullet {
+  color: #f2cc60;
+}
+
+:where(.tiptap-parser) .hljs-emphasis {
+  color: #c9d1d9;
+  font-style: italic;
+}
+
+:where(.tiptap-parser) .hljs-strong {
+  color: #c9d1d9;
+  font-weight: bold;
+}
+
+:where(.tiptap-parser) .hljs-addition {
+  color: #aff5b4;
+  background-color: #033a16;
+}
+
+:where(.tiptap-parser) .hljs-deletion {
+  color: #ffdcd7;
+  background-color: #67060c;
+}
+
+:where(.tiptap-parser) .hljs-char.escape_,
+:where(.tiptap-parser) .hljs-link,
+:where(.tiptap-parser) .hljs-params,
+:where(.tiptap-parser) .hljs-property,
+:where(.tiptap-parser) .hljs-punctuation,
+:where(.tiptap-parser) .hljs-tag {
+}
