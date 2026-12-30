@@ -30,6 +30,7 @@ const CodeBlockWithCopy = ({ children }: Props) => {
   return (
     <div className="pre-container">
       <button
+        aria-label={isCopied ? 'Copied' : 'Copy'}
         type="button"
         onClick={copyToClipboard}
       >
