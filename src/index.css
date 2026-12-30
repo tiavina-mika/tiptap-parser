@@ -47,21 +47,22 @@
 
 /*
  * Same look as in the editor.
- * :where() keeps the specificity low, so that a class set by the application wins over these styles
+ * A tag which has a class is not styled at all: the class would otherwise lose with Tailwind 4, whose utilities
+ * are in a CSS layer, whatever their specificity. :where() keeps the specificity low, for the styles set on the tags
  */
 :where(.tiptap-parser) .table-container {
   overflow-x: auto;
   padding: 1rem 0;
 }
 
-:where(.tiptap-parser) table {
+:where(.tiptap-parser) table:where(:not([class])) {
   border-collapse: collapse;
   table-layout: fixed;
   width: 100%;
 }
 
-:where(.tiptap-parser) td,
-:where(.tiptap-parser) th {
+:where(.tiptap-parser) td:where(:not([class])),
+:where(.tiptap-parser) th:where(:not([class])) {
   border: 2px solid #ced4da;
   box-sizing: border-box;
   min-width: 1em;
@@ -69,23 +70,23 @@
   vertical-align: top;
 }
 
-:where(.tiptap-parser) th {
+:where(.tiptap-parser) th:where(:not([class])) {
   /* based on the text color, to stay readable in dark mode */
   background-color: color-mix(in srgb, currentColor 6%, transparent);
   font-weight: bold;
   text-align: left;
 }
 
-:where(.tiptap-parser table) p {
+:where(.tiptap-parser table) p:where(:not([class])) {
   margin: 0;
 }
 
-:where(.tiptap-parser) blockquote {
+:where(.tiptap-parser) blockquote:where(:not([class])) {
   border-left: 3px solid color-mix(in srgb, currentColor 10%, transparent);
   padding-left: 1rem;
 }
 
-:where(.tiptap-parser) mark {
+:where(.tiptap-parser) mark:where(:not([class])) {
   background-color: #fff59d;
   border-radius: 2px;
 }
@@ -94,14 +95,14 @@
  * Browsers force a black text on `mark`, which would hide the color of a link or the one chosen in the editor.
  * The style attribute has no space after the semicolons when it is rendered on the server
  */
-:where(.tiptap-parser a) mark,
-:where(.tiptap-parser span[style^="color:"]) mark,
-:where(.tiptap-parser span[style*="; color:"]) mark,
-:where(.tiptap-parser span[style*=";color:"]) mark {
+:where(.tiptap-parser a) mark:where(:not([class])),
+:where(.tiptap-parser span[style^="color:"]) mark:where(:not([class])),
+:where(.tiptap-parser span[style*="; color:"]) mark:where(:not([class])),
+:where(.tiptap-parser span[style*=";color:"]) mark:where(:not([class])) {
   color: inherit;
 }
 
-:where(.tiptap-parser [data-youtube-video]) iframe {
+:where(.tiptap-parser [data-youtube-video]) iframe:where(:not([class])) {
   border: 8px solid #000;
   border-radius: 4px;
   box-sizing: border-box;
