@@ -79,8 +79,20 @@ const html = `<p><h1>Hello there</h1></p>`;
 
 - **Code blocks**: each block is highlighted with the language chosen in the editor, unless the `language` prop is set
 - **Images**: the legend (`title` attribute) is displayed below the image, and its alignment is applied
-- **Tables, task lists, quotes, highlights and Youtube videos**: they look the same as in the editor. The styles are limited to the `tiptap-parser` class of the container, and can be changed with `classNames`
+- **Tables, task lists, quotes, highlights and Youtube videos**: they look the same as in the editor. The styles are limited to the `tiptap-parser` class of the container. Giving a class to a tag with `classNames` replaces its default style
 - **Checkboxes of the task lists**: they are disabled, since their state would not be saved
+
+#### Security
+
+The HTML is displayed as it is, without being sanitized. If it can come from someone you do not trust, sanitize it first, for example with [DOMPurify](https://github.com/cure53/DOMPurify):
+
+```tsx
+import DOMPurify from "dompurify";
+
+<TiptapParser content={DOMPurify.sanitize(html)} />
+```
+
+Its default options remove the `<iframe>` of the Youtube videos: allow them with `ADD_TAGS: ['iframe']`, after checking where they come from.
 
 ## Props
 
