@@ -17,6 +17,7 @@ import './index.css';
 import CodeBlockWithCopy from './components/CodeBlockWithCopy';
 import { getCodeLanguage } from './utils/code.utils';
 import { canHaveFigure, getImageAlignStyle } from './utils/image.utils';
+import { isTaskCheckbox } from './utils/task.utils';
 import { getTextContent } from './utils/utils';
 
 const lowlight = createLowlight(common);
@@ -150,6 +151,11 @@ const parseHtml = (
         if (alignStyle) {
           attribs.style = `${alignStyle}${attribs.style}`;
         }
+      }
+
+      // the state of a task is not saved here, so the reader must not be able to change it
+      if (name === 'input' && isTaskCheckbox(domProps as Element)) {
+        attribs.disabled = '';
       }
 
       if (name === 'table') {

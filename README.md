@@ -80,6 +80,7 @@ const html = `<p><h1>Hello there</h1></p>`;
 - **Code blocks**: each block is highlighted with the language chosen in the editor, unless the `language` prop is set
 - **Images**: the legend (`title` attribute) is displayed below the image, and its alignment is applied
 - **Tables, task lists, quotes, highlights and Youtube videos**: they look the same as in the editor. The styles are limited to the `tiptap-parser` class of the container, and can be changed with `classNames`
+- **Checkboxes of the task lists**: they are disabled, since their state would not be saved
 
 ## Props
 
