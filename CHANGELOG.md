@@ -1,7 +1,7 @@
-## 0.3.0 (2026-12-30)
+## 0.4.0 (2026-12-30)
 
 
 ### Features
 
-* support React 19 and upgrade all dependencies ([#40](https://github.com/tiavina-mika/tiptap-parser/issues/40)) ([4a31168](https://github.com/tiavina-mika/tiptap-parser/commit/4a31168265c57b70fbe78fb0f1d9b65da718e298))
+* apply classNames and code highlighting to nested tags ([#43](https://github.com/tiavina-mika/tiptap-parser/issues/43)) ([bf701f8](https://github.com/tiavina-mika/tiptap-parser/commit/bf701f870847819f77e20c6398c1f5484f4294ff))
 
